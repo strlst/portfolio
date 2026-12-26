@@ -1,5 +1,15 @@
-# Kaizen Demo
+# Portfolio
 
-This is a simple [Next.js](https://nextjs.org) Portfolio site adapted from [strlst.github.io/kaizendemo](https://strlst.github.io/kaizendemo/), with automatic per-commit CI/CD via GitHub actions deployed to GitHub Pages.
+My portfolio website, built with [Solid 2.0](https://www.solidjs.com) and [Vite](https://vite.dev). The page is prerendered to static HTML and deployed to GitHub Pages on every push to `master`.
 
-The portfolio website is deployed statically at: [strlst.github.io/portfolio](https://strlst.github.io/portfolio/)
+Live at [strlst.github.io/portfolio](https://strlst.github.io/portfolio/).
+
+```sh
+npm install
+npm run dev        # development server
+npm run typecheck
+npm run build      # static site in dist/
+npm run preview    # serve the build locally
+```
+
+Text is in `src/content/en.ts`; links and project data are in `src/content/site.ts`.

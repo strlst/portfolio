@@ -1,25 +1,23 @@
 {
   "name": "portfolio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "next": "^15.5.14",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "@fontsource/ubuntu": "^6.0.0",
+    "@solidjs/web": "^2.0.6",
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.3.0",
-    "typescript": "^5"
+    "@solidjs/vite-plugin": "^3.0.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }

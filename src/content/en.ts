@@ -1,0 +1,145 @@
+import type { Content } from "./types";
+
+export const en: Content = {
+  meta: {
+    title: "Norbert Cornelius Tremurici | Systems engineer",
+    description:
+      "Systems engineer working across hardware and software: RISC-V CPUs on FPGAs, memory security, embedded firmware and Linux infrastructure.",
+  },
+  skipLink: "Skip to content",
+  nav: { work: "Work", experience: "Experience", skills: "Skills", contact: "Contact" },
+  hero: {
+    role: "Systems engineer",
+    lead: "I build computers from the bottom up,",
+    accent: "and the software that runs on them.",
+    intro:
+      "I have designed a RISC-V CPU, researched memory encryption at the University of Tokyo, helped bring up an HPC cluster and run production servers. Today I write machine-control software in Japan.",
+    cta: "See my work",
+    contact: "Email me",
+  },
+  work: {
+    title: "Selected work",
+    featured: {
+      striv: {
+        kind: "RISC-V CPU on an FPGA",
+        result: "63 / 65",
+        resultLabel: "applicable riscv-tests pass, at 75 MHz on a Basys 3",
+        text: "A 32-bit, five-stage RISC-V processor in VHDL. It began in a lab course and grew into my bachelor's thesis, where I added interrupts, exceptions and a multiplier until it could run FreeRTOS. I am now reviving it on a new board with AI agents, reviewing every change to the core myself. Testing against the specification exposed over a dozen bugs in my original design.",
+        captions: [
+          "The five-stage pipeline. The units I added in my bachelor's thesis are green: interrupts and traps, control registers, multiplication and division, and branch prediction.",
+          "FreeRTOS running on the core, in simulation. A timer interrupt wakes the scheduler (1), which runs two tasks in turn (2 and 4) and takes back control after each one (3 and 5).",
+        ],
+      },
+      aim: {
+        kind: "Memory encryption research",
+        result: "10× → 2×",
+        resultLabel: "slowdown from full memory protection, in simulation",
+        text: "My master's thesis, written at the University of Tokyo. Encrypting memory and verifying its integrity protects a system from physical attacks, but makes it far slower. I traced where the time went and designed a memory-controller scheduling algorithm that recovers most of it.",
+      },
+      raytracer: {
+        kind: "Hardware/software co-design",
+        result: "270×",
+        resultLabel: "faster: from 40 seconds per frame to 6.8 frames per second",
+        text: "A ray tracer running on a small soft-core CPU, accelerated in a team of three. We moved its hottest functions into pipelined fixed-point hardware units, using about a quarter of the FPGA's logic.",
+      },
+    },
+    gallery: { label: "Pictures of the processor", previous: "Previous picture", next: "Next picture" },
+    moreTitle: "Other projects",
+    showMore: (count) => `Show ${count} more`,
+    showFewer: "Show fewer",
+    more: {
+      bag: "A concurrent data structure implemented from a research paper and benchmarked on a 64-core machine.",
+      microgpt: "Karpathy's microgpt rewritten in C++ with its own automatic differentiation, over 4× faster than the Python original.",
+      digitalDesign: "Measured metastability, repaired clock-domain crossings and built asynchronous controllers. University lab.",
+      wireless: "Two wireless boards that decide when to open a window, based on air quality. University project in a team of two.",
+      aoc: "My solutions to the yearly programming puzzles, since 2019.",
+      modelChecker: "Checks temporal-logic properties of small system models. University project.",
+      strlstGo: "A command-line tool that keeps encrypted, versioned files on any git host.",
+      preisler: "An Android app that reads Japanese receipts offline. Built with an AI agent.",
+      miriv: "The original processor from my bachelor's thesis, on Altera boards. The predecessor of striv.",
+      imdbuddy: "Fine-tunes a language model for film-review sentiment, with training spread over several processes.",
+      aibou: "A chat companion you can talk to: speech recognition, language model and speech output.",
+      ddca: "Graphics output, a game-controller interface and the first version of the MiRiV processor.",
+      cmusRg: "A small window for the cmus music player with cover art and playback controls.",
+      blinky: "A small Basys 3 design with a testbench and a fully scripted Vivado build.",
+      aof: "An Advent of Code puzzle solved with breadth-first search in SystemVerilog, simulated in Verilator.",
+      spngfx: "Image manipulation on top of my own PNG library.",
+      perapera: "Flashcards for learning engineering vocabulary in Japanese and English.",
+      blocky: "Compression for large fluid-simulation data sets, from my final school project.",
+    },
+    slides: { title: "FPGA project slides", note: "PDF, 18 pages, 3.4 MB, in Japanese" },
+  },
+  experience: {
+    title: "Experience",
+    jobs: [
+      {
+        period: "2026 – now",
+        title: "Systems Engineer",
+        place: "Industrial machinery manufacturer, Japan",
+        text: "Embedded C firmware, PLC programs and C# operator interfaces for automated production machines. Japanese is my working language.",
+      },
+      {
+        period: "2024",
+        title: "Datacenter Intern and Tutor",
+        place: "TU Wien, Vienna",
+        text: "Helped bring up the MUSICA supercomputer, from racking servers to configuring routers. Tutored students in digital design and computer architecture.",
+      },
+      {
+        period: "2019 – 2023",
+        title: "Systems Administrator and Software Developer",
+        place: "smart-cooperation GmbH, Austria",
+        text: "Ran the company's servers and deployment pipelines, led the move to AWS and developed across the stack, alongside my studies.",
+      },
+    ],
+    educationTitle: "Education",
+    education: [
+      {
+        period: "2025",
+        title: "Research Exchange, Computer Architecture",
+        place: "The University of Tokyo, Takamaeda Laboratory",
+        text: "Six months at the Graduate School of Information Science and Technology, researching memory security and trusted execution environments. This work became my master's thesis.",
+      },
+      {
+        period: "2023 – 2026",
+        title: "M.Sc. Computer Engineering",
+        place: "TU Wien",
+        text: "Thesis on scheduling memory encryption and integrity verification, written at the University of Tokyo.",
+      },
+      {
+        period: "2019 – 2023",
+        title: "B.Sc. Computer Engineering",
+        place: "TU Wien",
+        text: "Thesis on extending a RISC-V pipeline to run an operating system.",
+      },
+    ],
+  },
+  skills: {
+    title: "Skills",
+    groups: [
+      { label: "Languages", items: "C, C++, Python, C#, Go, Java, Kotlin, TypeScript, JavaScript, SQL, Shell, Lua, RISC-V assembly, MATLAB" },
+      { label: "Digital design", items: "VHDL, SystemVerilog, Verilog, RISC-V CPU design, hardware/software co-design, high-level synthesis, clock-domain crossing, timing constraints, partial reconfiguration, Altera and Xilinx FPGAs" },
+      { label: "Verification", items: "OSVVM, UVM, PSL, functional coverage, constrained random testing, riscv-tests, model checking (NuSMV, Z3)" },
+      { label: "Hardware tools", items: "Vivado, Quartus, Platform Designer, ModelSim, GHDL, Verilator, Icarus Verilog, GTKWave, Tcl, oscilloscopes, logic analyzers" },
+      { label: "Architecture research", items: "gem5, DRAMsim3, trusted execution environments, memory encryption, SPEC CPU 2017" },
+      { label: "Embedded", items: "FreeRTOS, Zephyr, embedded Linux, buildroot, STM32, nRF52, ESP32, Raspberry Pi, PLCs (ladder logic), CAN, I2C, UART, JTAG, Thread" },
+      { label: "Parallel computing and AI", items: "OpenMP, MPI, OpenCL, lock-free programming, Slurm, PyTorch, Hugging Face Transformers, scikit-learn, LLM APIs, Claude Code" },
+      { label: "Linux and datacenter", items: "Debian, Ubuntu, Rocky Linux, CentOS, Arch, Void, Windows administration, server racking and bring-up, driver and firmware troubleshooting, NVIDIA and AMD GPU drivers, CUDA setup" },
+      { label: "Infrastructure", items: "AWS (EC2, S3), Docker, Ansible, NetBox, Jenkins, GitHub Actions, nginx, Apache, systemd, networking (CCNA, LACP, WireGuard, OpenVPN)" },
+      { label: "Data", items: "MySQL, Elasticsearch, Kibana, Valkey, NumPy, pandas, Matplotlib" },
+      { label: "Applications", items: "Solid, React, Next.js, AngularJS, Flask, .NET, Windows Forms, Java Swing, Android, Jetpack Compose, SDL2, FFmpeg, OpenSSL" },
+      { label: "Development", items: "git, Make, CMake, Gradle, uv, Ruff, ty, pytest, JUnit, perf, LaTeX, Typst" },
+      { label: "Spoken languages", items: "German and Romanian (native), English (fluent), Japanese (used daily at work)" },
+    ],
+  },
+  credits: {
+    made: "Made with",
+    love: "love",
+    place: "in Tokyo, together with",
+    built: "Built with",
+    hosted: "hosted on",
+  },
+  footer: {
+    title: "Get in touch",
+    text: "Write to me in English, Japanese or German.",
+  },
+};
