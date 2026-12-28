@@ -96,7 +96,7 @@ export const en: Content = {
       {
         period: "2025",
         title: "Research Exchange, Computer Architecture",
-        place: "The University of Tokyo, Takamaeda Laboratory",
+        place: "The University of Tokyo, Takamaeda Laboratory (CASYS)",
         text: "Six months at the Graduate School of Information Science and Technology, researching memory security and trusted execution environments. This work became my master's thesis.",
       },
       {

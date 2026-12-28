@@ -66,7 +66,7 @@ export const ja: Content = {
       aof: "Advent of Code の問題を SystemVerilog の幅優先探索で解き、Verilator でシミュレーションした回路",
       spngfx: "自作の PNG ライブラリを使った画像加工",
       perapera: "工学用語を日本語と英語で学ぶための単語カード",
-      blocky: "大規模な流体シミュレーションデータの圧縮（学校の卒業制作）",
+      blocky: "大規模な流体シミュレーションデータの圧縮（高校の卒業制作）",
     },
     moreTitles: {
       bag: "ロックフリーバッグ",
@@ -103,8 +103,8 @@ export const ja: Content = {
     education: [
       {
         period: "2025年",
-        title: "研究留学（コンピュータアーキテクチャ）",
-        place: "東京大学 高前田研究室",
+        title: "交換留学（コンピュータアーキテクチャ）",
+        place: "東京大学 高前田研究室（CASYS）",
         text: "情報理工学系研究科で6か月間、メモリセキュリティと TEE（Trusted Execution Environment）を研究し、その内容を修士論文にまとめました。",
       },
       {
