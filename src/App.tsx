@@ -1,8 +1,10 @@
-import { For, Show, createSignal } from "solid-js";
+import { For, Show, createEffect, createSignal } from "solid-js";
+import { locales, type Locale } from "./content/locales";
 import type { Content } from "./content/types";
 import { EMAIL, NAME, credits, featured, links, more } from "./content/site";
 import { Gallery } from "./Gallery";
 import { Glow } from "./Glow";
+import { LanguageToggle } from "./LanguageToggle";
 
 const VISIBLE_PROJECTS = 5;
 
@@ -44,7 +46,7 @@ function Project(props: { project: (typeof featured)[number]; content: Content["
       <div class="project-body">
         <p class="kind">{text().kind}</p>
         <h3>
-          <a href={props.project.href}>{props.project.title}</a>
+          <a href={props.project.href}>{text().title ?? props.project.title}</a>
         </h3>
         <p>{text().text}</p>
         <p class="tags">{props.project.tags.join(" · ")}</p>
@@ -72,7 +74,7 @@ function MoreProjects(props: { content: Content["work"] }) {
         <For each={more}>
           {(project, i) => (
             <li hidden={!open() && i() >= VISIBLE_PROJECTS}>
-              <a href={project.href}>{project.title}</a>
+              <a href={project.href}>{props.content.moreTitles?.[project.id] ?? project.title}</a>
               <p>{props.content.more[project.id]}</p>
               <span>{project.tech}</span>
             </li>
@@ -92,12 +94,21 @@ function MoreProjects(props: { content: Content["work"] }) {
   );
 }
 
-export function App(props: { content: Content }) {
+export function App(props: { locale: Locale }) {
+  const [locale, setLocale] = createSignal(() => props.locale);
+  const content = () => locales[locale()].content;
+
+  // The prerendered page already has these; this keeps them right after a switch.
+  createEffect(locale, (current) => {
+    document.documentElement.lang = current;
+    document.title = locales[current].content.meta.title;
+  });
+
   return (
     <>
       <Glow />
       <a class="skip-link" href="#main">
-        {props.content.skipLink}
+        {content().skipLink}
       </a>
 
       <header class="site-header">
@@ -105,57 +116,58 @@ export function App(props: { content: Content }) {
           strlst
         </a>
         <nav>
-          <a href="#work">{props.content.nav.work}</a>
-          <a href="#experience">{props.content.nav.experience}</a>
-          <a href="#skills">{props.content.nav.skills}</a>
-          <a href="#contact">{props.content.nav.contact}</a>
+          <a href="#work">{content().nav.work}</a>
+          <a href="#experience">{content().nav.experience}</a>
+          <a href="#skills">{content().nav.skills}</a>
+          <a href="#contact">{content().nav.contact}</a>
         </nav>
+        <LanguageToggle locale={locale()} onSelect={setLocale} />
       </header>
 
       <main id="main">
         <section class="hero" id="top">
-          <p class="role">{props.content.hero.role}</p>
+          <p class="role">{content().hero.role}</p>
           <h1>{NAME}</h1>
           <p class="lead">
-            {props.content.hero.lead} <strong>{props.content.hero.accent}</strong>
+            {content().hero.lead} <strong>{content().hero.accent}</strong>
           </p>
-          <p class="intro">{props.content.hero.intro}</p>
+          <p class="intro">{content().hero.intro}</p>
           <div class="actions">
             <a class="button" href="#work">
-              {props.content.hero.cta}
+              {content().hero.cta}
             </a>
             <a class="text-link" href={`mailto:${EMAIL}`}>
-              {props.content.hero.contact}
+              {content().hero.contact}
             </a>
           </div>
         </section>
 
         <section class="section" id="work">
-          <h2>{props.content.work.title}</h2>
+          <h2>{content().work.title}</h2>
           <For each={featured}>
-            {(project) => <Project project={project} content={props.content.work} />}
+            {(project) => <Project project={project} content={content().work} />}
           </For>
 
-          <h3 class="subheading">{props.content.work.moreTitle}</h3>
-          <MoreProjects content={props.content.work} />
+          <h3 class="subheading">{content().work.moreTitle}</h3>
+          <MoreProjects content={content().work} />
 
           <a class="slides" href={asset("assets/fpga-experience.pdf")}>
-            <strong>{props.content.work.slides.title}</strong>
-            <span>{props.content.work.slides.note}</span>
+            <strong>{content().work.slides.title}</strong>
+            <span>{content().work.slides.note}</span>
           </a>
         </section>
 
         <section class="section" id="experience">
-          <h2>{props.content.experience.title}</h2>
-          <Entries items={props.content.experience.jobs} />
-          <h3 class="subheading">{props.content.experience.educationTitle}</h3>
-          <Entries items={props.content.experience.education} />
+          <h2>{content().experience.title}</h2>
+          <Entries items={content().experience.jobs} />
+          <h3 class="subheading">{content().experience.educationTitle}</h3>
+          <Entries items={content().experience.education} />
         </section>
 
         <section class="section" id="skills">
-          <h2>{props.content.skills.title}</h2>
+          <h2>{content().skills.title}</h2>
           <dl class="skills">
-            <For each={props.content.skills.groups}>
+            <For each={content().skills.groups}>
               {(group) => (
                 <div>
                   <dt>{group.label}</dt>
@@ -168,8 +180,8 @@ export function App(props: { content: Content }) {
       </main>
 
       <footer class="site-footer" id="contact">
-        <h2>{props.content.footer.title}</h2>
-        <p>{props.content.footer.text}</p>
+        <h2>{content().footer.title}</h2>
+        <p>{content().footer.text}</p>
         <a class="email" href={`mailto:${EMAIL}`}>
           {EMAIL}
         </a>
@@ -187,15 +199,20 @@ export function App(props: { content: Content }) {
 
         <div class="credits">
           <p>
-            {props.content.credits.made}{" "}
-            <span class="heart" role="img" aria-label={props.content.credits.love}>
+            {content().credits.made}
+            <span class="heart" role="img" aria-label={content().credits.love}>
               ♥
-            </span>{" "}
-            {props.content.credits.place} <a href={credits.claude.href}>{credits.claude.label}</a>.
+            </span>
+            {content().credits.place}
+            <a href={credits.claude.href}>{credits.claude.label}</a>
+            {content().credits.madeEnd}
           </p>
           <p>
-            {props.content.credits.built} <a href={credits.solid.href}>{credits.solid.label}</a>,{" "}
-            {props.content.credits.hosted} <a href={credits.hosting.href}>{credits.hosting.label}</a>.
+            {content().credits.built}
+            <a href={credits.solid.href}>{credits.solid.label}</a>
+            {content().credits.hosted}
+            <a href={credits.hosting.href}>{credits.hosting.label}</a>
+            {content().credits.hostedEnd}
           </p>
         </div>
       </footer>

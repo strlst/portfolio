@@ -1,15 +1,24 @@
-// Fills dist/index.html with the rendered page, so it is readable without JavaScript.
-import { readFile, rm, writeFile } from "node:fs/promises";
-import { renderPage } from "../.ssr/entry-server.js";
+// Writes one rendered page per language to dist/, so the site is readable without JavaScript.
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { renderPages } from "../.ssr/entry-server.js";
 
-const file = new URL("../dist/index.html", import.meta.url);
-const { head, html } = renderPage();
+const dist = new URL("../dist/", import.meta.url);
+const template = await readFile(new URL("index.html", dist), "utf8");
 
-let page = await readFile(file, "utf8");
-for (const [marker, value] of [["<!--head-->", head], ["<!--app-->", html]]) {
-  if (!page.includes(marker)) throw new Error(`${marker} is missing from dist/index.html`);
-  page = page.replace(marker, () => value);
+for (const { path, lang, head, html } of renderPages()) {
+  let page = template;
+  for (const [marker, value] of [
+    ['<html lang="en">', `<html lang="${lang}">`],
+    ["<!--head-->", head],
+    ["<!--app-->", html],
+  ]) {
+    if (!page.includes(marker)) throw new Error(`${marker} is missing from dist/index.html`);
+    page = page.replace(marker, () => value);
+  }
+
+  const directory = new URL(path, dist);
+  await mkdir(directory, { recursive: true });
+  await writeFile(new URL("index.html", directory), page);
 }
 
-await writeFile(file, page);
 await rm(new URL("../.ssr", import.meta.url), { recursive: true });

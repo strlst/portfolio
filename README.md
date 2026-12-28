@@ -12,4 +12,4 @@ npm run build      # static site in dist/
 npm run preview    # serve the build locally
 ```
 
-Text is in `src/content/en.ts`; links and project data are in `src/content/site.ts`.
+The page is available in English and in Japanese (at `/portfolio/ja/`). Text is in `src/content/en.ts` and `src/content/ja.ts`; links and project data are in `src/content/site.ts`.

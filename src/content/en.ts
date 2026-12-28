@@ -132,11 +132,13 @@ export const en: Content = {
     ],
   },
   credits: {
-    made: "Made with",
+    made: "Made with ",
     love: "love",
-    place: "in Tokyo, together with",
-    built: "Built with",
-    hosted: "hosted on",
+    place: " in Tokyo, together with ",
+    madeEnd: ".",
+    built: "Built with ",
+    hosted: ", hosted on ",
+    hostedEnd: ".",
   },
   footer: {
     title: "Get in touch",

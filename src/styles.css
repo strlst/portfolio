@@ -48,6 +48,16 @@ body {
   font: 400 1.0625rem / 1.65 "Ubuntu", system-ui, sans-serif;
 }
 
+/* Ubuntu has no Japanese glyphs, so name good Japanese fonts for each platform. */
+:lang(ja) body {
+  font-family: "Ubuntu", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+}
+
+/* Break large Japanese text between phrases rather than inside words. */
+:lang(ja) :is(h1, h2, h3, .lead, .result-label) {
+  word-break: auto-phrase;
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.2em;
@@ -111,7 +121,7 @@ ul {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 0.625rem;
+  column-gap: clamp(1rem, 3vw, 2rem);
   padding: 0 max(var(--gutter), (100% - 76rem) / 2 + var(--gutter));
   border-bottom: 1px solid var(--line);
   background: rgb(7 16 31 / 0.82);
@@ -128,6 +138,7 @@ ul {
 
 .site-header nav {
   display: flex;
+  margin-left: auto;
   gap: clamp(1rem, 3vw, 2rem);
   color: var(--text-muted);
   font-size: 1rem;
@@ -135,6 +146,17 @@ ul {
 
 .site-header nav a:hover {
   color: var(--accent);
+}
+
+/* The minimum width fits both labels, so the links stay put when the language changes. */
+.site-header .language {
+  justify-content: flex-end;
+  min-width: 3.5rem;
+  color: var(--accent);
+}
+
+.site-header .language:hover {
+  color: var(--text);
 }
 
 .brand {
@@ -564,11 +586,21 @@ figcaption {
   }
 }
 
-/* Phones: keep the brand and all navigation links on one row. */
+/* Phones: brand and language toggle on the first row, navigation links on the second. */
 @media (max-width: 480px) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  .site-header a {
+    min-height: 2.75rem;
+  }
+
   .site-header nav {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-between;
     gap: 0.75rem;
-    font-size: 0.875rem;
   }
 }
 

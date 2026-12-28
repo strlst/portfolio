@@ -28,14 +28,14 @@ export function Gallery(props: {
         aria-label={props.label}
         onScroll={() => setIndex(Math.round(strip.scrollLeft / strip.clientWidth))}
       >
-        <For each={props.slides}>
+        <For each={props.slides} keyed={(slide) => slide.src}>
           {(slide) => (
             <li>
               <figure>
-                <a href={slide.src}>
-                  <img src={slide.src} width={slide.width} height={slide.height} alt={slide.caption} loading="lazy" />
+                <a href={slide().src}>
+                  <img src={slide().src} width={slide().width} height={slide().height} alt={slide().caption} loading="lazy" />
                 </a>
-                <figcaption>{slide.caption}</figcaption>
+                <figcaption>{slide().caption}</figcaption>
               </figure>
             </li>
           )}
