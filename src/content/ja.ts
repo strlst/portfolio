@@ -104,7 +104,7 @@ export const ja: Content = {
       {
         period: "2025年",
         title: "交換留学（コンピュータアーキテクチャ）",
-        place: "東京大学 大学院 情報理工学系研究科 コンピュータ科学専攻 高前田研究室（CASYS）",
+        place: "東京大学 大学院 情報理工学系研究科 コンピュータ科学専攻",
         text: "高前田研究室（CASYS）で6か月間、メモリセキュリティと TEE（Trusted Execution Environment）を研究し、その内容を修士論文にまとめました。",
       },
       {
