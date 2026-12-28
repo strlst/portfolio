@@ -108,8 +108,10 @@ ul {
   z-index: 10;
   top: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  column-gap: 0.625rem;
   padding: 0 max(var(--gutter), (100% - 76rem) / 2 + var(--gutter));
   border-bottom: 1px solid var(--line);
   background: rgb(7 16 31 / 0.82);
@@ -559,6 +561,14 @@ figcaption {
   .entry,
   .skills > div {
     gap: 0.25rem;
+  }
+}
+
+/* Phones: keep the brand and all navigation links on one row. */
+@media (max-width: 480px) {
+  .site-header nav {
+    gap: 0.75rem;
+    font-size: 0.875rem;
   }
 }
 
