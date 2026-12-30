@@ -32,9 +32,9 @@ export const en: Content = {
       },
       aim: {
         kind: "Memory encryption research",
-        result: "10× → 2×",
-        resultLabel: "slowdown from full memory protection, in simulation",
-        text: "My master's thesis, written at the University of Tokyo. Encrypting memory and verifying its integrity protects a system from physical attacks, but makes it far slower. I traced where the time went and designed a memory-controller scheduling algorithm that recovers most of it.",
+        result: "5×",
+        resultLabel: "faster memory protection, on average in simulation",
+        text: "My master's thesis, written at the University of Tokyo. Encrypting memory and verifying its integrity protects a system from physical attacks, but makes it far slower. I traced where the time went, then combined pipelined encryption units with a memory-controller scheduling algorithm of my own. Programs still take about twice as long as without protection, down from ten times.",
       },
       raytracer: {
         kind: "Hardware/software co-design",
